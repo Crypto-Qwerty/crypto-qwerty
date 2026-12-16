@@ -4,3 +4,5 @@
 # release asset (SHA-256 recorded in contents/qwerty/keeweb/build.txt).
 d8a9c39fc6b2c065b9a1aeac6c87db0a56193e93:contents/qwerty/keeweb/index.html:dropbox-api-token:140
 d8a9c39fc6b2c065b9a1aeac6c87db0a56193e93:contents/qwerty/keeweb/index.html:generic-api-key:140
+226ef9a7de13f0c6c6070c6d7e067bdcf9f3b65b:contents/qwerty/keeweb/index.html:dropbox-api-token:140
+226ef9a7de13f0c6c6070c6d7e067bdcf9f3b65b:contents/qwerty/keeweb/index.html:generic-api-key:140
