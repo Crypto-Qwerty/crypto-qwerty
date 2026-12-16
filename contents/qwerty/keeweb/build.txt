@@ -11,8 +11,16 @@ Local modifications to the upstream single-file build:
 - index.html: transfer helper scripts appended to the body
   (cm_pending_entry / cm_pending_master_pass and related keys), carried
   over from the previous bundle.
+- index.html: the app model, events, ProtectedValue and app view are
+  exposed on window.kw for the transfer helper scripts (same local
+  modification as CryptoPassKey/crypto_matrix, contents/keeweb/).
+  Without it the helper cannot tell whether a database is open and
+  pending transfers never create entries. This was present in the
+  previous 1.18.7 bundle and was restored on 2026-12-17 after being
+  missed in the initial 1.18.9 port.
 - index.html: Content-Security-Policy kept from upstream; SHA-512
-  hashes added for the local script/style blocks. style-src-attr
+  hashes added for the local script/style blocks and recomputed for
+  the modified main script. style-src-attr
   'unsafe-inline' added because the app and the transfer helper set
   inline style attributes at runtime; style elements remain
   hash-restricted.
@@ -21,3 +29,10 @@ Local modifications to the upstream single-file build:
   http(s) with the origin pinned (no wildcard target on file:).
 - config.json, plugins/translations/ja/: local files, unchanged.
 - service-worker.js, update.json: upstream 1.18.9, unmodified.
+
+Changed files in the 2026-12-17 window.kw restoration (SHA-256):
+- contents/qwerty/keeweb/index.html:
+  8ffcdd4889899de65ed392e079e742406486b2e788f6f3d88b657a5db2fbad3d
+- contents/qwerty/sw.js (VERSION cm-qwerty-v1.3.2-keeweb-1.18.9-fix):
+  d11d872f643c985547f41ce1c97b93f9ffa30343a960b73098de0ed070e85d2e
+- contents/qwerty/keeweb/build.txt: this file (hash omitted).
