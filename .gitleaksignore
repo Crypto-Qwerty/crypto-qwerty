@@ -1,0 +1,6 @@
+# Bundled KeeWeb 1.18.9 single-file build: flagged strings are inside the
+# upstream minified bundle (contents/qwerty/keeweb/index.html), not
+# credentials belonging to this project. Verified against the upstream
+# release asset (SHA-256 recorded in contents/qwerty/keeweb/build.txt).
+d8a9c39fc6b2c065b9a1aeac6c87db0a56193e93:contents/qwerty/keeweb/index.html:dropbox-api-token:140
+d8a9c39fc6b2c065b9a1aeac6c87db0a56193e93:contents/qwerty/keeweb/index.html:generic-api-key:140
