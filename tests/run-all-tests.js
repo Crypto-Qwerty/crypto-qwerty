@@ -15,7 +15,8 @@ const testFiles = [
   'qwerty/safe-symbols.test.js',
   'qwerty/recipe-generation.test.js',
   'qwerty/service-worker-assets.test.js',
-  'qwerty/service-worker-redirect.test.js'
+  'qwerty/service-worker-redirect.test.js',
+  'qwerty/keeweb-security.test.js'
 ].map((file) => path.join(__dirname, file));
 
 console.log('CryptoQwerty — Node.js test suite');

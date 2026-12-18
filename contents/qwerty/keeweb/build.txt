@@ -27,6 +27,10 @@ Local modifications to the upstream single-file build:
 - index.html: transfer helper escapes the seed label before inserting
   it as HTML, and the import-complete notification is posted only on
   http(s) with the origin pinned (no wildcard target on file:).
+- index.html: the generated-password message to the opener is also posted
+  only on http(s) with window.location.origin pinned. The existing
+  localStorage delivery and acknowledgement path remains the fallback
+  on file: and when a direct opener message is unavailable.
 - config.json, plugins/translations/ja/: local files, unchanged.
 - service-worker.js, update.json: upstream 1.18.9, unmodified.
 
@@ -36,3 +40,15 @@ Changed files in the 2026-12-17 window.kw restoration (SHA-256):
 - contents/qwerty/sw.js (VERSION cm-qwerty-v1.3.2-keeweb-1.18.9-fix):
   d11d872f643c985547f41ce1c97b93f9ffa30343a960b73098de0ed070e85d2e
 - contents/qwerty/keeweb/build.txt: this file (hash omitted).
+
+Updated 2026-12-18:
+- Generated-password opener postMessage is restricted to http(s); file: uses
+  the existing localStorage fallback and acknowledgement flow.
+- The KeeWeb helper script-src SHA-512 hash was recomputed after the guard
+  change.
+- contents/qwerty/sw.js VERSION bumped to cm-qwerty-v1.3.3-keeweb-generated-pw-http-guard to invalidate installed
+  clients' previous cache.
+- tests/qwerty/keeweb-security.test.js pins the current bundle's 4 inline
+  script blocks and 4 CSP-relevant style blocks (2 real + 2 embedded
+  template styles). When the vendored bundle changes, update these counts,
+  the test fixtures and CSP hash sources together.
