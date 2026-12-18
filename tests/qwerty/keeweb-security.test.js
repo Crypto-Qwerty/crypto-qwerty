@@ -1,5 +1,10 @@
 'use strict';
 
+// This suite intentionally pins the shipped KeeWeb helper's source shape,
+// guard conditions, inline-block counts, and CSP hash set. When the vendored
+// bundle or local helper changes, update these expectations together with
+// contents/qwerty/keeweb/build.txt and the CSP hashes in index.html.
+
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
@@ -223,6 +228,9 @@ function assertTransferGuards(html) {
   const openerOnlyGuard = 'window.opener&&!window.opener.closed';
   const httpProtocolGuard = "window.location.protocol==='http:'||window.location.protocol==='https:'";
 
+  // The generated-password payload is sensitive, so its opener state and HTTP(S)
+  // protocol checks are pinned together in one strict guard. The existing
+  // import-complete notification retains its original nested guard structure.
   const generatedMarkers = [...helper.matchAll(/CM_APPLY_GENERATED_PASSWORD/g)];
   assert.equal(generatedMarkers.length, 1,
     'generated-password opener message must appear exactly once');
@@ -294,6 +302,9 @@ test('QWERTY app and recovery pages retain their expected CSP directives', () =>
   getExpectedAppPolicy();
 });
 
+// Current KeeWeb 1.18.9 bundle: 4 real inline scripts and 2 real inline
+// styles, plus 2 style blocks embedded in HTML template strings. If an
+// upstream bundle changes these counts, update build.txt and CSP hashes too.
 test('KeeWeb SHA-512 CSP hashes exactly match inline and embedded style blocks', () => {
   const counts = checkKeeWebHashes(KEEWEB_HTML);
   assert.equal(counts.scripts, 4);
@@ -301,12 +312,11 @@ test('KeeWeb SHA-512 CSP hashes exactly match inline and embedded style blocks',
 });
 
 test('KeeWeb CSP checker rejects altered, missing, extra and unsafe hash sources', () => {
-  // Mutate a neutral helper identifier so this integrity-hash test does not
-  // resemble password hashing to static analysis.
+  // The local guard comment is a stable mutation target within the pinned helper.
   const changedScript = replaceOnce(
     KEEWEB_HTML,
-    'function getActiveSeed()',
-    'function getActiveSeedMutated()'
+    'This guard is intentional; see keeweb/build.txt.',
+    'This guard is intentional; see the KeeWeb build notes.'
   );
   assert.throws(() => checkKeeWebHashes(changedScript), /hash set does not exactly match/);
 
