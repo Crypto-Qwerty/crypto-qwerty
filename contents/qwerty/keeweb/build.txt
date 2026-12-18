@@ -48,3 +48,7 @@ Updated 2026-12-18:
   change.
 - contents/qwerty/sw.js VERSION bumped to cm-qwerty-v1.3.3-keeweb-generated-pw-http-guard to invalidate installed
   clients' previous cache.
+- tests/qwerty/keeweb-security.test.js pins the current bundle's 4 inline
+  script blocks and 4 CSP-relevant style blocks (2 real + 2 embedded
+  template styles). When the vendored bundle changes, update these counts,
+  the test fixtures and CSP hash sources together.
