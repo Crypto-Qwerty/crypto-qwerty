@@ -17,6 +17,7 @@ const testFiles = [
   'qwerty/service-worker-assets.test.js',
   'qwerty/service-worker-redirect.test.js',
   'qwerty/keeweb-security.test.js',
+  'qwerty/keepass-keyfile.test.js',
   'qwerty/seed-leading-zero-pinning.test.js'
 ].map((file) => path.join(__dirname, file));
 
